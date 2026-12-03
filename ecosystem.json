@@ -4,8 +4,8 @@
   "default_preset": "agent",
   "presets": {
     "agent": {
-      "name": "Complete Agent",
-      "description": "KITT Agent CLI with every ecosystem technology it integrates with",
+      "name": "Agent (minimal)",
+      "description": "Agent CLI and required protocol and memory only; reverse proxy is opt-in",
       "modules": [
         "agent-cli"
       ]
@@ -145,12 +145,7 @@
         "protocol",
         "memory"
       ],
-      "companions": [
-        "toolbox",
-        "assistant",
-        "ai-workers",
-        "reverse-proxy"
-      ],
+      "companions": [],
       "platforms": [
         "windows",
         "linux",
