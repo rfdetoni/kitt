@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class NativeRunnerLifecycleTests(unittest.TestCase):
     def test_full_agent_toolchain_floor_matches_catalog(self) -> None:
         catalog = EcosystemCatalog.load(ROOT)
-        resolution = catalog.resolve(["agent-cli"])
+        resolution = catalog.resolve(catalog.preset("full"))
         minimums: dict[str, tuple[int, ...]] = {}
 
         for module in resolution.modules:

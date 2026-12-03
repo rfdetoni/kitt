@@ -74,7 +74,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="kitt-installer",
         description=(
             "Install K.I.T.T. ecosystem modules. Selecting a module automatically "
-            "pulls its required and integrated ecosystem technologies."
+            "pulls its required dependencies. Optional integrations are explicit."
         ),
     )
     parser.add_argument(
@@ -111,6 +111,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--root", type=Path, help="installation root")
     parser.add_argument("--bin-dir", type=Path, help="command launcher directory")
+    parser.add_argument("--with-reverse-proxy", action="store_true", help="also install the optional Reverse Proxy (defaults to Agent + Proxy if no selection is given)")
+    parser.add_argument("--with-autopilot-image", action="store_true", help="explicitly prefetch the Linux Docker sandbox image; no automatic image download")
     parser.add_argument("--with-ai-workers", action="store_true", help="also install heavy AI/STT worker dependencies")
     rea = parser.add_mutually_exclusive_group()
     rea.add_argument("--with-rea", action="store_true", help="install REA 6.4.0 in user prefix (included in --preset full)")
@@ -402,13 +404,17 @@ def main(argv: list[str] | None = None) -> int:
             requested.append("agent-cli")
 
         if not requested:
-            if non_interactive:
+            if non_interactive or args.with_reverse_proxy:
                 requested = list(catalog.preset(catalog.default_preset))
             else:
                 requested = list(choose_modules(catalog))
 
+        if args.with_reverse_proxy and "reverse-proxy" not in requested:
+            requested.append("reverse-proxy")
         minimal = bool(args.minimal or _env_flag("KITT_MINIMAL"))
         resolution = catalog.resolve(requested, include_companions=not minimal)
+        if args.with_autopilot_image and ("agent-cli" not in resolution.ids or platform.name != "linux"):
+            raise InstallerError("--with-autopilot-image requires Agent CLI on Linux")
         concise = not verbose and not args.dry_run
         if concise:
             active_progress = InstallProgress()
@@ -435,7 +441,7 @@ def main(argv: list[str] | None = None) -> int:
                 _record_source_ref(root, args.ref, channel, component_refs)
                 _ensure_launcher_priority(platform, bin_dir)
         optional_failed = False
-        if "agent-cli" in resolution.ids and platform.name == "linux" and not args.dry_run:
+        if args.with_autopilot_image and "agent-cli" in resolution.ids and platform.name == "linux" and not args.dry_run:
             status = prepare_autopilot_image()
             if status["status"] == "ready":
                 print(f"KITT autonomous Docker sandbox: {status['image']} ready ({status['source']}).")

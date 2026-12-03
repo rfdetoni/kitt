@@ -26,8 +26,11 @@ def validate(root: str | Path = ROOT) -> dict[str, str]:
         raise ValueError("edge component refs must default to main")
 
     agent = catalog.resolve(["agent-cli"])
-    if set(agent.ids) != set(catalog.modules):
-        raise ValueError("agent-cli must resolve the complete integrated ecosystem")
+    if set(agent.ids) != {"protocol", "memory", "agent-cli"}:
+        raise ValueError("agent-cli must resolve only strict dependencies")
+    agent_proxy = catalog.resolve(catalog.preset("agent-proxy-minimal"))
+    if set(agent_proxy.ids) != {"protocol", "memory", "agent-cli", "reverse-proxy"}:
+        raise ValueError("agent-proxy-minimal must exclude optional companions")
     return refs
 
 

@@ -58,8 +58,10 @@ jobs:
           assert not (bin_dir / "rea").exists()
           print("pinned REA installed, version verified, and launcher ownership safe")
           PY
-      - name: Validate complete Agent dependency closure
+      - name: Validate minimal Agent dependency closure
         run: python -m installer --modules agent-cli --dry-run --portable
+      - name: Validate optional Reverse Proxy dependency closure
+        run: python -m installer --yes --with-reverse-proxy --dry-run --portable
       - name: List public installer surface
         run: python -m installer --list
       - name: Validate POSIX bootstrap syntax

@@ -22,12 +22,13 @@ class CatalogTests(unittest.TestCase):
     def setUp(self) -> None:
         self.catalog = EcosystemCatalog.load(ROOT)
 
-    def test_agent_cli_resolves_every_integrated_ecosystem_module(self) -> None:
+    def test_agent_cli_resolves_only_required_modules(self) -> None:
         resolution = self.catalog.resolve(["agent-cli"])
-        self.assertEqual(set(resolution.ids), set(self.catalog.modules))
+        self.assertEqual(set(resolution.ids), {"protocol", "memory", "agent-cli"})
         self.assertEqual(resolution.requested, ("agent-cli",))
-        for module_id in set(self.catalog.modules) - {"agent-cli"}:
-            self.assertIn(module_id, resolution.ids)
+        prerequisites = {p for module in resolution.modules for p in module.prerequisites}
+        self.assertNotIn("npm", prerequisites)
+        self.assertFalse(any(p.startswith("node") for p in prerequisites))
 
     def test_minimal_agent_and_proxy_resolve_only_strict_dependencies(self) -> None:
         resolution = self.catalog.resolve(
@@ -52,12 +53,12 @@ class CatalogTests(unittest.TestCase):
             {"protocol", "memory", "agent-cli", "reverse-proxy"},
         )
 
-    def test_agent_preset_has_same_complete_closure(self) -> None:
+    def test_agent_preset_has_same_minimal_closure(self) -> None:
         requested = self.catalog.preset("agent")
         self.assertEqual(requested, ("agent-cli",))
         self.assertEqual(
             set(self.catalog.resolve(requested).ids),
-            set(self.catalog.modules),
+            {"protocol", "memory", "agent-cli"},
         )
 
     def test_assistant_pulls_shared_protocol_and_memory(self) -> None:
@@ -111,6 +112,27 @@ class CatalogTests(unittest.TestCase):
 
 
 class InstallerCliTests(unittest.TestCase):
+    def test_default_and_proxy_opt_in_plan(self) -> None:
+        for flags, expected in (([], {"protocol", "memory", "agent-cli"}),
+                                (["--with-reverse-proxy"], {"protocol", "memory", "agent-cli", "reverse-proxy"}),
+                                (["--preset", "agent-proxy-minimal"], {"protocol", "memory", "agent-cli", "reverse-proxy"})):
+            with self.subTest(flags=flags), patch.dict(os.environ, {}, clear=True), \
+                 patch("installer.cli.SourceFreeEcosystemInstaller") as installer, \
+                 patch("installer.cli.prepare_autopilot_image") as image:
+                self.assertEqual(main(["--yes", "--dry-run", *flags]), 0)
+                resolution = installer.return_value.install.call_args.args[0]
+                self.assertEqual(set(resolution.ids), expected)
+                image.assert_not_called()
+
+    def test_default_install_does_not_pull_sandbox_image(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {}, clear=True), \
+             patch("installer.cli.SourceFreeEcosystemInstaller"), \
+             patch("installer.cli._record_source_ref"), \
+             patch("installer.cli._ensure_launcher_priority"), \
+             patch("installer.cli.prepare_autopilot_image") as image:
+            self.assertEqual(main(["--yes", "--verbose", "--root", tmp, "--bin-dir", tmp]), 0)
+            image.assert_not_called()
+
     def test_verbose_is_opt_in(self) -> None:
         parser = build_parser()
         self.assertFalse(parser.parse_args([]).verbose)
@@ -197,7 +219,7 @@ class InstallerUiTests(unittest.TestCase):
     def test_recommended_selection_starts_on_agent_cli(self) -> None:
         state = _SelectionState.create(self.catalog)
         self.assertEqual(state.ordered_direct(), ("agent-cli",))
-        self.assertEqual(set(state.resolution.ids), set(self.catalog.modules))
+        self.assertEqual(set(state.resolution.ids), {"protocol", "memory", "agent-cli"})
         self.assertEqual(state.current_id, "agent-cli")
 
     def test_space_toggles_current_public_module(self) -> None:
@@ -223,19 +245,14 @@ class InstallerUiTests(unittest.TestCase):
         self.assertIsNone(_handle_key(state, "down"))
         self.assertEqual(state.cursor, first)
 
-    def test_selectable_automatic_companion_can_be_promoted(self) -> None:
+    def test_reverse_proxy_can_be_toggled_without_other_companions(self) -> None:
         state = _SelectionState.create(self.catalog, ("agent-cli",))
-        automatic_id = next(
-            module_id
-            for module_id in state.resolution.ids
-            if module_id != "agent-cli"
-            and module_id not in state.direct
-            and self.catalog.modules[module_id].selectable
-        )
-        state.cursor = state.ordered_ids.index(automatic_id)
+        state.cursor = state.ordered_ids.index("reverse-proxy")
+        self.assertNotIn("reverse-proxy", state.resolution.ids)
         self.assertIsNone(_handle_key(state, "space"))
-        self.assertIn(automatic_id, state.direct)
-        self.assertIn("explicit", state.message.lower())
+        self.assertEqual(set(state.resolution.ids), {"protocol", "memory", "agent-cli", "reverse-proxy"})
+        self.assertIsNone(_handle_key(state, "space"))
+        self.assertNotIn("reverse-proxy", state.resolution.ids)
 
     def test_none_prevents_enter_from_installing(self) -> None:
         state = _SelectionState.create(self.catalog)

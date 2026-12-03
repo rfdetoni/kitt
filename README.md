@@ -61,6 +61,35 @@ Consulte [a especificação de implementação](https://github.com/rfdetoni/kitt
 
 O entrypoint do instalador é [`install.sh`](install.sh). Consulte as opções e os pré-requisitos no script e na documentação correspondente antes de instalar ou reinstalar componentes.
 
+### Instalação mínima (padrão)
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rfdetoni/kitt/main/install.sh | sh -s -- --yes
+```
+
+Instala apenas Agent CLI, Protocol e Memory. Não instala Node.js, npm, Chromium,
+Toolbox, Assistant, AI Workers ou imagens Docker como parte dessa seleção.
+Configure um provedor de modelos diretamente no Agent; o Reverse Proxy não é obrigatório.
+Python 3.14+, Git e a toolchain Rust para Memory continuam necessários na instalação nativa.
+O Ruff permanece no ambiente isolado do Agent para verificações offline.
+
+Para incluir o Reverse Proxy (Node.js/npm e browser quando necessário):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rfdetoni/kitt/main/install.sh | sh -s -- --yes --with-reverse-proxy
+````
+
+Também é possível usar `--preset agent-proxy-minimal` ou `--modules agent-cli,reverse-proxy`.
+Use `--dry-run` para conferir os módulos e pré-requisitos sem instalar. No Windows,
+as mesmas opções são aceitas por `install.ps1`. A seleção interativa começa apenas com Agent.
+Os demais módulos e laboratórios permanecem disponíveis por seleção explícita ou `--preset full`.
+
+A imagem Docker de sandbox só é pré-baixada com `--with-autopilot-image` (Linux).
+Sem essa opção, utilize Bubblewrap funcional ou prepare o backend Docker separadamente;
+nenhuma execução insegura é habilitada como fallback. Uma nova seleção não desinstala
+componentes antigos automaticamente; utilize o procedimento de desinstalação gerenciada
+quando desejar remover uma instalação anterior, preservando antes os dados necessários.
+
 **Dica (Ubuntu/Linux):** se o KITT indicar `Strong sandbox profile ... requires functional bubblewrap >= 0.12` ou `bwrap: setting up uid map: Permission denied`, consulte [Diagnóstico do Bubblewrap e AppArmor](https://github.com/rfdetoni/kitt-agent-cli/blob/main/docs/BUBBLEWRAP_APPARMOR.md). A configuração do perfil AppArmor deve corresponder ao executável realmente utilizado; não desative a restrição de namespaces globalmente.
 
 ## Instalação completa com laboratório RE (Linux)
@@ -189,7 +218,7 @@ com atualização não forçada; não dispara `git push` no host.
 O Agent CLI 0.89.6 aceita comandos de desenvolvimento via `sandbox.run` e
 roteia `process.run` automaticamente para um executor isolado quando o workspace
 está no modo `autonomous` e dispõe das capacidades `process.run` e `repo.write`.
-O instalador Linux prepara a imagem Docker do Agent CLI se houver Docker funcional;
+O instalador Linux prepara a imagem Docker do Agent CLI com `--with-autopilot-image` se houver Docker funcional;
 caso contrário, o runtime usa Bubblewrap funcional (>=0.12). Nenhuma execução
 não isolada é autorizada como fallback.
 
