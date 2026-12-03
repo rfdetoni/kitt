@@ -69,7 +69,7 @@ jobs:
           export RUSTUP_HOME="${RUSTUP_HOME:-$original_home/.rustup}"
           export HOME="$RUNNER_TEMP/kitt-home"
           mkdir -p "$HOME"
-          python -m installer             --preset agent             --yes             --root "$RUNNER_TEMP/kitt-runtime"             --bin-dir "$RUNNER_TEMP/kitt-bin"             --no-start-services             --verbose
+          python -m installer             --preset full --skip-rea             --yes             --root "$RUNNER_TEMP/kitt-runtime"             --bin-dir "$RUNNER_TEMP/kitt-bin"             --no-start-services             --verbose
       - name: Resolve installed contract revisions
         id: contracts
         shell: bash
