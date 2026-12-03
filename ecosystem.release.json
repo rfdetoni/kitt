@@ -29,7 +29,7 @@
     },
     "reverse-proxy": {
       "repository": "rfdetoni/kitt-reverse-proxy",
-      "sha": "8b0ee8873dd12d5c749a751ffe6a054f91fc9d6f"
+      "sha": "c7df40b791a036f1472ec1d1a4e3b131768ff333"
     }
   }
 }
