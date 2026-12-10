@@ -13,7 +13,7 @@
 - Agent local regression suite: 1,044 passed, 4 skipped, 142 subtests; Ollama smoke: 3 passed.
 - Assistant runtime suite: 80 passed and 2 subtests passed locally; CI Python runtime, core, Linux lifecycle, Windows lifecycle, and HUD jobs passed.
 - AI Workers/Evals/Evolution: 35 passed; root and package `uv lock --check` passed.
-- Installer manifest and main-head freshness checks: pending final component merges.
+- Installer manifest and main-head freshness checks passed for all seven components. Post-merge integration passed installer syntax, Windows portable install, clean main installation, immutable revision checks, and release-channel Assistant lock smoke.
 
 ## Unverified
 
