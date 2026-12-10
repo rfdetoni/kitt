@@ -1,3 +1,7 @@
+# KITT 0.16.80 — Agent CLI 1.0.1 context-budget fix
+
+Updates release pins to Agent CLI 1.0.1, Assistant Runtime 0.4.51, and AI Workers/Evals/Evolution 0.1.88. The Agent context envelope now reserves budget across required tool and output segments and counts the system prompt once for OpenAI-compatible local providers. Other component pins remain unchanged. [Release details](docs/RELEASE_0.16.80.md).
+
 ## KITT 0.16.79 — Agent CLI 1.0.0 and consumer lock refresh
 
 Pins Agent CLI 1.0.0 at `f8e6c6ee8358bbf86d12c13f764964c0538e528c`, Assistant Runtime 0.4.50, and AI Workers/Evals/Evolution 0.1.87. Consumer uv locks now resolve the Agent 1.x API; Workers also moves the yanked PyAV 19.0.0 lock to 19.0.2. Protocol, Memory, Toolbox, and Reverse Proxy remain at their existing pins. QEMU guest E2E and Assistant macOS lifecycle remain **UNVERIFIED** (the macOS CI job stayed queued). [Release details](docs/RELEASE_0.16.79.md).
