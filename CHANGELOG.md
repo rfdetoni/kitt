@@ -1,4 +1,8 @@
-# KITT 0.16.80 — Agent CLI 1.0.1 context-budget fix
+# KITT 0.16.81 — Agent CLI 1.0.2 lean v2 ecosystem release
+
+Updates release pins to Agent CLI 1.0.2, Assistant Runtime 0.4.52, and AI Workers/Evals/Evolution 0.1.89. Integrates the lean v2 runtime, durable tool receipts, local prompt cache routing, and updated consumer TUI imports. Other component pins remain unchanged. [Release details](docs/RELEASE_0.16.81.md).
+
+## KITT 0.16.80 — Agent CLI 1.0.1 context-budget fix
 
 Updates release pins to Agent CLI 1.0.1, Assistant Runtime 0.4.51, and AI Workers/Evals/Evolution 0.1.88. The Agent context envelope now reserves budget across required tool and output segments and counts the system prompt once for OpenAI-compatible local providers. Other component pins remain unchanged. [Release details](docs/RELEASE_0.16.80.md).
 
