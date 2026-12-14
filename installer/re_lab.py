@@ -156,11 +156,11 @@ def provision_re_lab(root: Path, *, runtime: str, profile: str, windows: str, ve
 
         if not toolbox_exists:
             tag = _toolbox_tag(python)
-            pulled = _run([str(python), "-m", "kitt.cli.main", "vm", "container", "pull",
+            pulled = _run([str(python), "-m", "kitt.interface.cli.main", "vm", "container", "pull",
                            "--runtime", runtime, "--image", "toolbox", "--profile", "full"],
                           timeout=1800, check=False)
             if pulled.returncode:
-                built = _run([str(python), "-m", "kitt.cli.main", "vm", "container", "build",
+                built = _run([str(python), "-m", "kitt.interface.cli.main", "vm", "container", "build",
                               "--runtime", runtime, "--image", "toolbox", "--profile", "full"],
                              timeout=3000, check=False)
                 if built.returncode:
@@ -181,7 +181,7 @@ def provision_re_lab(root: Path, *, runtime: str, profile: str, windows: str, ve
             # Do not infer guest configuration from container state.
             _ensure_windows_settings(creds, fresh_guest=not any(storage.iterdir()))
             _run(["docker", "pull", "dockurr/windows"], timeout=1800)
-            command = [str(python), "-m", "kitt.cli.main", "re", "oracle", "bootstrap",
+            command = [str(python), "-m", "kitt.interface.cli.main", "re", "oracle", "bootstrap",
                        "--yes", "--accept-license"]
             if oracle_recreate:
                 command.append("--recreate")

@@ -20,7 +20,7 @@ def provision_with_agent(root: Path, *, runtime: str, profile: str,
     python = root / ".venv-agent" / "bin" / "python"
     if not python.is_file():
         raise ReLabError("Agent CLI is not installed in the managed Python runtime")
-    args = [str(python), "-m", "kitt.cli.main", "re", "lab", "setup",
+    args = [str(python), "-m", "kitt.interface.cli.main", "re", "lab", "setup",
             "--runtime", "docker", "--windows", "11", "--linux-profile", "full",
             "--state-root", str(root / "re-lab"), "--yes", "--accept-license"]
     try:

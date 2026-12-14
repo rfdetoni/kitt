@@ -130,7 +130,7 @@ class InstallerUpdateRegressionTests(unittest.TestCase):
             replaced = adapter.write_launcher(
                 bin_dir,
                 "kitt",
-                ["/new/python", "-m", "kitt.cli.main"],
+                ["/new/python", "-m", "kitt.interface.cli.main"],
             )
 
             self.assertEqual(replaced, path)
@@ -152,7 +152,7 @@ class InstallerUpdateRegressionTests(unittest.TestCase):
             launcher = bin_dir / "kitt"
             launcher.symlink_to(legacy_target)
 
-            adapter.write_launcher(bin_dir, "kitt", ["/new/python", "-m", "kitt.cli.main"])
+            adapter.write_launcher(bin_dir, "kitt", ["/new/python", "-m", "kitt.interface.cli.main"])
 
             self.assertFalse(launcher.is_symlink())
             self.assertEqual(legacy_target.read_text(encoding="utf-8"), "legacy executable")
@@ -170,7 +170,7 @@ class InstallerUpdateRegressionTests(unittest.TestCase):
             old = old_bin / "kitt"
             old.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
             old.chmod(0o755)
-            new = adapter.write_launcher(new_bin, "kitt", ["/new/python", "-m", "kitt.cli.main"])
+            new = adapter.write_launcher(new_bin, "kitt", ["/new/python", "-m", "kitt.interface.cli.main"])
 
             with (
                 patch.dict(os.environ, {"PATH": os.pathsep.join([str(old_bin), str(new_bin)])}),

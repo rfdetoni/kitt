@@ -1,4 +1,8 @@
-# KITT 0.16.81 — Agent CLI 1.0.2 lean v2 ecosystem release
+# KITT 0.16.82 — Agent CLI 1.0.2 entrypoint alignment
+
+Updates installer launchers, smoke checks, contract verification imports, and tests from `kitt.cli.main` to `kitt.interface.cli.main` for Agent CLI 1.0.2, and pins Assistant Runtime 0.4.53 and AI Workers 0.1.90. [Release details](docs/RELEASE_0.16.82.md).
+
+## KITT 0.16.81 — Agent CLI 1.0.2 lean v2 ecosystem release
 
 Updates release pins to Agent CLI 1.0.2, Assistant Runtime 0.4.52, and AI Workers/Evals/Evolution 0.1.89. Integrates the lean v2 runtime, durable tool receipts, local prompt cache routing, and updated consumer TUI imports. Other component pins remain unchanged. [Release details](docs/RELEASE_0.16.81.md).
 

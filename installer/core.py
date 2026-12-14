@@ -412,7 +412,7 @@ class EcosystemInstaller:
             if venv is None:
                 raise InstallerError("Agent CLI runtime missing")
             python = self._venv_python(venv)
-            self._run([str(python), "-m", "kitt.cli.main", "--help"], quiet=True)
+            self._run([str(python), "-m", "kitt.interface.cli.main", "--help"], quiet=True)
             # The Agent verification gate must find Ruff in this isolated venv,
             # including installations where the venv bin directory is not in PATH.
             scripts = venv / ("Scripts" if self.platform.name == "windows" else "bin")
