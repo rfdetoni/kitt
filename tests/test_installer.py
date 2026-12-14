@@ -740,7 +740,7 @@ class ReLabProvisioningTests(unittest.TestCase):
             ):
                 pull_prebuilt(root, runtime="docker", profile="full")
             self.assertEqual(len(calls), 2)
-            self.assertEqual(calls[0][:3], [str(python), "-m", "kitt.cli.main"])
+            self.assertEqual(calls[0][:3], [str(python), "-m", "kitt.interface.cli.main"])
             self.assertIn("toolbox", calls[1])
 
 
@@ -776,7 +776,7 @@ class ReLabProvisioningTests(unittest.TestCase):
         calls = []
         def run(argv, **kwargs):
             calls.append(argv)
-            if len(argv) > 3 and argv[1:3] == ["-m", "kitt.cli.main"]:
+            if len(argv) > 3 and argv[1:3] == ["-m", "kitt.interface.cli.main"]:
                 return CompletedProcess(argv, 0, json.dumps({
                     "hosts": "/private/hosts.json", "manifest_sha256": "a" * 64}), "")
             return CompletedProcess(argv, 0, "", "")

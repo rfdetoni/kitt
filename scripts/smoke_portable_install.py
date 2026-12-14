@@ -50,7 +50,7 @@ def main() -> int:
 
     assert python.exists(), python
     assert launcher.exists(), launcher
-    subprocess.run([str(python), "-m", "kitt.cli.main", "--help"], check=True)
+    subprocess.run([str(python), "-m", "kitt.interface.cli.main", "--help"], check=True)
 
     print(f"portable installer smoke: ok ({sys.platform})")
     return 0

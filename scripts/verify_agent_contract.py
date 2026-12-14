@@ -8,9 +8,9 @@ from pathlib import Path
 import subprocess
 
 from kitt_protocol import AGENT_CONTRACT_VERSION
-from kitt.llm.agent_contract import parse_structured_result
+from kitt.adapters.providers.agent_contract import parse_structured_result
 from kitt.goals.contract_validation import parse_validation_report
-from kitt.tools.protocol import parse_tool_call
+from kitt.domain.tool_protocol import parse_tool_call
 
 
 def main() -> None:

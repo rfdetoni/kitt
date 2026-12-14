@@ -77,7 +77,7 @@ def prepare_guest(
     if destination.exists() or destination.is_symlink():
         raise VMLabPrerequisiteError("Debian destination already exists; use kitt vm doctor to verify it")
     command = [
-        str(python), "-m", "kitt.cli.main", "vm", "prepare",
+        str(python), "-m", "kitt.interface.cli.main", "vm", "prepare",
         "--destination", str(destination), "--gateway-port", str(gateway_port),
         "--agent-sha", sha, "--image-sha512", image_sha512,
     ]

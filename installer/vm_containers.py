@@ -54,7 +54,7 @@ def pull_prebuilt(root: Path, *, runtime: str, profile: str) -> None:
     if not python.is_file():
         raise VMContainerError("Managed KITT Agent interpreter unavailable")
     for image in ("qemu", "toolbox"):
-        argv = [str(python), "-m", "kitt.cli.main", "vm", "container", "pull",
+        argv = [str(python), "-m", "kitt.interface.cli.main", "vm", "container", "pull",
                 "--runtime", runtime, "--image", image]
         if image == "toolbox":
             argv.extend(["--profile", profile])
