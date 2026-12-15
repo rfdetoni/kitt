@@ -1,4 +1,8 @@
-# KITT 0.16.82 — Agent CLI 1.0.2 entrypoint alignment
+# KITT 0.16.83 — Agent CLI 1.1.0 ecosystem release
+
+Updates release pins to Agent CLI 1.1.0, Assistant Runtime 0.4.54, and AI Workers/Evals/Evolution 0.1.91. Integrates the local-first runtime, RustingStrata backend, constrained decoding, expandable TUI thinking blocks, and opt-in shell facade (JSON retained as default). Other component pins remain unchanged. [Release details](docs/RELEASE_0.16.83.md).
+
+## KITT 0.16.82 — Agent CLI 1.0.2 entrypoint alignment
 
 Updates installer launchers, smoke checks, contract verification imports, and tests from `kitt.cli.main` to `kitt.interface.cli.main` for Agent CLI 1.0.2, and pins Assistant Runtime 0.4.53 and AI Workers 0.1.90. [Release details](docs/RELEASE_0.16.82.md).
 
