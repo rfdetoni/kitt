@@ -628,7 +628,7 @@ class SourceFreeEcosystemInstaller(EcosystemInstaller):
             if not python.exists():
                 raise InstallerError(f"Agent CLI Python runtime not found at {python}")
             launchers.append(
-                self._write_runtime_launcher("kitt", [str(python), "-m", "kitt.interface.cli.main"])
+                self._write_runtime_launcher("kitt", [str(python), "-P", "-m", "kitt.interface.cli.main"])
             )
 
         if "memory" in selected and not self.options.portable:
