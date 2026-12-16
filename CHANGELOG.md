@@ -1,3 +1,7 @@
+# KITT 0.16.84 — Agent CLI 1.1.1 shell reliability
+
+Updates release pins to Agent CLI 1.1.1, Assistant Runtime 0.4.55, and AI Workers/Evals/Evolution 0.1.92. The experimental Android APK 0.1.1 independently tracks the same Agent commit. Protocol, Memory, Toolbox and Reverse Proxy remain unchanged. [Release details](docs/RELEASE_0.16.84.md).
+
 # KITT 0.16.83 — Agent CLI 1.1.0 ecosystem release
 
 Updates release pins to Agent CLI 1.1.0, Assistant Runtime 0.4.54, and AI Workers/Evals/Evolution 0.1.91. Integrates the local-first runtime, RustingStrata backend, constrained decoding, expandable TUI thinking blocks, and opt-in shell facade (JSON retained as default). Other component pins remain unchanged. [Release details](docs/RELEASE_0.16.83.md).
