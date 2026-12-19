@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import threading
 import time
@@ -477,6 +478,19 @@ class SourceFreeEcosystemInstaller(EcosystemInstaller):
                         continue
                     if value and value not in external_dependencies:
                         external_dependencies.append(value)
+            if self.options.with_browserless and agent_package is not None:
+                try:
+                    lock = tomllib.loads((agent_package / "uv.lock").read_text(encoding="utf-8"))
+                    for name in ("browserless-bap", "websockets"):
+                        versions = {item.get("version") for item in lock["package"] if item.get("name") == name}
+                        if len(versions) != 1:
+                            raise ValueError(f"expected one pinned version of {name}")
+                        version = versions.pop()
+                        if not isinstance(version, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)+", version):
+                            raise ValueError(f"invalid pinned version of {name}")
+                        external_dependencies.append(f"{name}=={version}")
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    raise InstallerError(f"Browserless SDK pins cannot be resolved: {exc}") from exc
             if external_dependencies:
                 self._run([
                     str(python), "-m", "pip", "install", "--disable-pip-version-check",

@@ -1,3 +1,7 @@
+# KITT 0.16.95 — optional Browserless BAP
+
+Agent CLI 2.5.0, Assistant Runtime 0.4.66 and AI Workers/Evals/Evolution 0.1.103 are synchronized. Optional remote rendering for dynamic public pages; HTTP remains the lightweight default. [Release details](docs/RELEASE_0.16.95.md).
+
 # KITT 0.16.94 — public internet research
 
 Agent CLI 2.4.0, Assistant Runtime 0.4.65 and AI Workers/Evals/Evolution 0.1.102 are synchronized. Desktop agent automatically exposes public read-only HTTPS research for documentation and current facts. [Release details](docs/RELEASE_0.16.94.md).

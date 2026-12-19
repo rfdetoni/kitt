@@ -114,6 +114,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--with-reverse-proxy", action="store_true", help="also install the optional Reverse Proxy (defaults to Agent + Proxy if no selection is given)")
     parser.add_argument("--with-autopilot-image", action="store_true", help="explicitly prefetch the Linux Docker sandbox image; no automatic image download")
     parser.add_argument("--with-ai-workers", action="store_true", help="also install heavy AI/STT worker dependencies")
+    parser.add_argument("--with-browserless", action="store_true", help="install the optional Browserless research SDK with Agent CLI")
     rea = parser.add_mutually_exclusive_group()
     rea.add_argument("--with-rea", action="store_true", help="install REA 6.4.0 in user prefix (included in --preset full)")
     rea.add_argument("--skip-rea", action="store_true", help="skip optional REA CLI from full preset")
@@ -362,6 +363,7 @@ def main(argv: list[str] | None = None) -> int:
             ref=args.ref,
             component_refs=component_refs,
             with_ai_workers=bool(args.with_ai_workers),
+            with_browserless=bool(args.with_browserless),
             portable=bool(args.portable),
             dry_run=bool(args.dry_run),
             start_services=not bool(args.no_start_services),

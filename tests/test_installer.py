@@ -857,6 +857,31 @@ class OfflineLocalPythonInstallTests(unittest.TestCase):
             assert all("--no-deps" in cmd for cmd in local)
             assert str(agent) in local[-1]
 
+            assert not any("browserless-bap" in arg for cmd in argv for arg in cmd)
+            (agent / "uv.lock").write_text(
+                '[[package]]\nname="browserless-bap"\nversion="0.5.1"\n'
+                '[[package]]\nname="websockets"\nversion="17.4"\n',
+                encoding="utf-8",
+            )
+            from dataclasses import replace
+            installer.options = replace(installer.options, with_browserless=True)
+            with patch.object(installer, "_repo_dir", side_effect=lambda module: source_map[module.id]):
+                with patch.object(installer, "_run", side_effect=run) as runner:
+                    installer._install_python_stack(resolution)
+                self.assertTrue(any(
+                    "browserless-bap==0.5.1" in call.args[0]
+                    and "websockets==17.4" in call.args[0]
+                    for call in runner.call_args_list
+                ))
+                (agent / "uv.lock").unlink()
+                with patch.object(installer, "_run", side_effect=run):
+                    with self.assertRaisesRegex(InstallerError, "Browserless SDK pins"):
+                        installer._install_python_stack(resolution)
+
+    def test_browserless_flag_is_opt_in(self):
+        self.assertFalse(build_parser().parse_args([]).with_browserless)
+        self.assertTrue(build_parser().parse_args(["--with-browserless"]).with_browserless)
+
 
 class RequiredToolboxTests(unittest.TestCase):
     def test_portable_agent_rejected_before_prerequisite_preparation(self):

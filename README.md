@@ -73,6 +73,16 @@ Configure um provedor de modelos diretamente no Agent; o Reverse Proxy não é o
 Python 3.14+, Git e Rust/Cargo 1.90+ são necessários. O instalador verifica o engine Rust antes de concluir; `--portable` é incompatível com Agent CLI.
 O Ruff permanece no ambiente isolado do Agent para verificações offline.
 
+Para adicionar suporte opcional a páginas dinâmicas com Browserless BAP, sem instalar Chromium local:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rfdetoni/kitt/main/install.sh | sh -s -- --yes --channel release --with-browserless
+```
+
+A opção instala o SDK e seu transporte com versões fixadas pelo lock do Agent. Não configura
+credenciais nem habilita o serviço automaticamente. Consulte [pesquisa web e configuração segura](https://github.com/rfdetoni/kitt-agent-cli/blob/main/docs/PUBLIC_WEB.md).
+Se o Agent não for selecionado, a opção não instala o SDK.
+
 Para incluir o Reverse Proxy (Node.js/npm e browser quando necessário):
 
 ```sh

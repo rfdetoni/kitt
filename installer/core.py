@@ -42,6 +42,7 @@ class InstallerOptions:
     dry_run: bool = False
     start_services: bool = True
     auto_prerequisites: bool = False
+    with_browserless: bool = False
 
 
 @dataclass(frozen=True)
@@ -513,6 +514,7 @@ class EcosystemInstaller:
             "resolved_modules": list(resolution.ids),
             "repositories": dict(sorted(self._resolved_revisions.items())),
             "with_ai_workers": self.options.with_ai_workers,
+            "with_browserless": self.options.with_browserless and "agent-cli" in resolution.ids,
             "portable": self.options.portable,
             "launchers": [str(path) for path in launchers],
         }
