@@ -1,3 +1,7 @@
+# KITT 0.16.93 — adaptive decision runtime
+
+Agent CLI 2.3.0, Assistant Runtime 0.4.64, AI Workers/Evals/Evolution 0.1.101 and Android APK 0.1.10 are synchronized. The agent uses deterministic-first decisions, optional configurable advisors and escalation, and progressive graph context with bounded caches. [Release details](docs/RELEASE_0.16.93.md).
+
 # KITT 0.16.92 — mandatory native Toolbox
 
 Agent CLI 2.2.1, Assistant Runtime 0.4.63, AI Workers/Evals/Evolution 0.1.100 and Android APK 0.1.9 are synchronized. Toolbox is required for all Agent installer selections, including minimal, and the Rust engine must pass the smoke check. [Release details](docs/RELEASE_0.16.92.md).
