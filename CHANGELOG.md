@@ -1,3 +1,7 @@
+# KITT 0.16.92 — mandatory native Toolbox
+
+Agent CLI 2.2.1, Assistant Runtime 0.4.63, AI Workers/Evals/Evolution 0.1.100 and Android APK 0.1.9 are synchronized. Toolbox is required for all Agent installer selections, including minimal, and the Rust engine must pass the smoke check. [Release details](docs/RELEASE_0.16.92.md).
+
 # KITT 0.16.91 — Agent CLI 2.2.0
 
 Updates release pins to Agent CLI 2.2.0, Assistant Runtime 0.4.62 and AI Workers/Evals/Evolution 0.1.99. Android APK 0.1.8 pins the same Agent revision. Automatic signature-first repository context and profile-specific sandbox fixes. [Release details](docs/RELEASE_0.16.91.md).

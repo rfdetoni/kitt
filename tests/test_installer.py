@@ -24,7 +24,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_agent_cli_resolves_only_required_modules(self) -> None:
         resolution = self.catalog.resolve(["agent-cli"])
-        self.assertEqual(set(resolution.ids), {"protocol", "memory", "agent-cli"})
+        self.assertEqual(set(resolution.ids), {"protocol", "memory", "toolbox", "agent-cli"})
         self.assertEqual(resolution.requested, ("agent-cli",))
         prerequisites = {p for module in resolution.modules for p in module.prerequisites}
         self.assertNotIn("npm", prerequisites)
@@ -37,11 +37,11 @@ class CatalogTests(unittest.TestCase):
         )
         self.assertEqual(
             set(resolution.ids),
-            {"protocol", "memory", "agent-cli", "reverse-proxy"},
+            {"protocol", "memory", "toolbox", "agent-cli", "reverse-proxy"},
         )
         self.assertNotIn("assistant", resolution.ids)
         self.assertIn("memory", resolution.ids)
-        self.assertNotIn("toolbox", resolution.ids)
+        self.assertIn("toolbox", resolution.ids)
         self.assertNotIn("ai-workers", resolution.ids)
 
     def test_agent_proxy_minimal_preset_is_explicit(self) -> None:
@@ -50,7 +50,7 @@ class CatalogTests(unittest.TestCase):
         resolution = self.catalog.resolve(requested, include_companions=False)
         self.assertEqual(
             set(resolution.ids),
-            {"protocol", "memory", "agent-cli", "reverse-proxy"},
+            {"protocol", "memory", "toolbox", "agent-cli", "reverse-proxy"},
         )
 
     def test_agent_preset_has_same_minimal_closure(self) -> None:
@@ -58,7 +58,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(requested, ("agent-cli",))
         self.assertEqual(
             set(self.catalog.resolve(requested).ids),
-            {"protocol", "memory", "agent-cli"},
+            {"protocol", "memory", "toolbox", "agent-cli"},
         )
 
     def test_assistant_pulls_shared_protocol_and_memory(self) -> None:
@@ -113,9 +113,9 @@ class CatalogTests(unittest.TestCase):
 
 class InstallerCliTests(unittest.TestCase):
     def test_default_and_proxy_opt_in_plan(self) -> None:
-        for flags, expected in (([], {"protocol", "memory", "agent-cli"}),
-                                (["--with-reverse-proxy"], {"protocol", "memory", "agent-cli", "reverse-proxy"}),
-                                (["--preset", "agent-proxy-minimal"], {"protocol", "memory", "agent-cli", "reverse-proxy"})):
+        for flags, expected in (([], {"protocol", "memory", "toolbox", "agent-cli"}),
+                                (["--with-reverse-proxy"], {"protocol", "memory", "toolbox", "agent-cli", "reverse-proxy"}),
+                                (["--preset", "agent-proxy-minimal"], {"protocol", "memory", "toolbox", "agent-cli", "reverse-proxy"})):
             with self.subTest(flags=flags), patch.dict(os.environ, {}, clear=True), \
                  patch("installer.cli.SourceFreeEcosystemInstaller") as installer, \
                  patch("installer.cli.prepare_autopilot_image") as image:
@@ -219,7 +219,7 @@ class InstallerUiTests(unittest.TestCase):
     def test_recommended_selection_starts_on_agent_cli(self) -> None:
         state = _SelectionState.create(self.catalog)
         self.assertEqual(state.ordered_direct(), ("agent-cli",))
-        self.assertEqual(set(state.resolution.ids), {"protocol", "memory", "agent-cli"})
+        self.assertEqual(set(state.resolution.ids), {"protocol", "memory", "toolbox", "agent-cli"})
         self.assertEqual(state.current_id, "agent-cli")
 
     def test_space_toggles_current_public_module(self) -> None:
@@ -250,7 +250,7 @@ class InstallerUiTests(unittest.TestCase):
         state.cursor = state.ordered_ids.index("reverse-proxy")
         self.assertNotIn("reverse-proxy", state.resolution.ids)
         self.assertIsNone(_handle_key(state, "space"))
-        self.assertEqual(set(state.resolution.ids), {"protocol", "memory", "agent-cli", "reverse-proxy"})
+        self.assertEqual(set(state.resolution.ids), {"protocol", "memory", "toolbox", "agent-cli", "reverse-proxy"})
         self.assertIsNone(_handle_key(state, "space"))
         self.assertNotIn("reverse-proxy", state.resolution.ids)
 
@@ -838,9 +838,16 @@ class OfflineLocalPythonInstallTests(unittest.TestCase):
                 InstallerOptions(root=root, bin_dir=root / "bin"),
             )
             installer._python = SimpleNamespace(argv=("python3",))
-            source_map = {"protocol": protocol, "agent-cli": agent}
+            toolbox = root / "staged-toolbox"
+            toolbox.mkdir()
+            source_map = {"protocol": protocol, "agent-cli": agent, "toolbox": toolbox}
+
+            def run(argv, **kwargs):
+                if any("build_native_release.py" in item for item in argv):
+                    Path(argv[argv.index("--out") + 1], "kitt_native-test.whl").touch()
+
             with patch.object(installer, "_repo_dir", side_effect=lambda module: source_map[module.id]):
-                with patch.object(installer, "_run") as runner:
+                with patch.object(installer, "_run", side_effect=run) as runner:
                     installer._install_python_stack(resolution)
             argv = [tuple(call.args[0]) for call in runner.call_args_list]
             assert all("github.com/rfdetoni" not in " ".join(cmd) for cmd in argv)
@@ -849,3 +856,27 @@ class OfflineLocalPythonInstallTests(unittest.TestCase):
             assert len(local) == 2
             assert all("--no-deps" in cmd for cmd in local)
             assert str(agent) in local[-1]
+
+
+class RequiredToolboxTests(unittest.TestCase):
+    def test_portable_agent_rejected_before_prerequisite_preparation(self):
+        catalog = EcosystemCatalog.load(ROOT)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            from installer.source_free import SourceFreeEcosystemInstaller
+            installer = SourceFreeEcosystemInstaller(catalog, PlatformAdapter("linux", posix=True),
+                                                    InstallerOptions(root=root, bin_dir=root / "bin", portable=True))
+            with patch.object(installer, "_prepare_prerequisites") as prepare:
+                with self.assertRaisesRegex(InstallerError, "required KITT Toolbox"):
+                    installer.install(catalog.resolve(["agent-cli"]))
+                prepare.assert_not_called()
+
+    def test_smoke_rejects_python_fallback(self):
+        catalog = EcosystemCatalog.load(ROOT)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            installer = EcosystemInstaller(catalog, PlatformAdapter("linux", posix=True),
+                                           InstallerOptions(root=root, bin_dir=root / "bin"))
+            with patch.object(installer, "_run"), patch.object(installer, "_capture", return_value="python"):
+                with self.assertRaisesRegex(InstallerError, "native engine is unavailable"):
+                    installer._smoke_test(catalog.resolve(["agent-cli"]), root / "venv")

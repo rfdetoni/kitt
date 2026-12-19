@@ -148,7 +148,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--portable",
         action="store_true",
-        help="explicitly skip Rust/native builds and use portable fallbacks where available",
+        help="skip Rust/native builds only for selections that do not require Toolbox",
     )
     parser.add_argument(
         "--force",

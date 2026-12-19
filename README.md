@@ -67,10 +67,10 @@ O entrypoint do instalador é [`install.sh`](install.sh). Consulte as opções e
 curl -fsSL https://raw.githubusercontent.com/rfdetoni/kitt/main/install.sh | sh -s -- --yes
 ```
 
-Instala apenas Agent CLI, Protocol e Memory. Não instala Node.js, npm, Chromium,
-Toolbox, Assistant, AI Workers ou imagens Docker como parte dessa seleção.
+Instala Agent CLI, Protocol, Memory e Toolbox nativo obrigatório. Não instala Node.js, npm, Chromium,
+Assistant, AI Workers ou imagens Docker como parte dessa seleção.
 Configure um provedor de modelos diretamente no Agent; o Reverse Proxy não é obrigatório.
-Python 3.14+, Git e a toolchain Rust para Memory continuam necessários na instalação nativa.
+Python 3.14+, Git e Rust/Cargo 1.90+ são necessários. O instalador verifica o engine Rust antes de concluir; `--portable` é incompatível com Agent CLI.
 O Ruff permanece no ambiente isolado do Agent para verificações offline.
 
 Para incluir o Reverse Proxy (Node.js/npm e browser quando necessário):

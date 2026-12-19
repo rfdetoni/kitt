@@ -59,9 +59,9 @@ jobs:
           print("pinned REA installed, version verified, and launcher ownership safe")
           PY
       - name: Validate minimal Agent dependency closure
-        run: python -m installer --modules agent-cli --dry-run --portable
+        run: python -m installer --modules agent-cli --dry-run
       - name: Validate optional Reverse Proxy dependency closure
-        run: python -m installer --yes --with-reverse-proxy --dry-run --portable
+        run: python -m installer --yes --with-reverse-proxy --dry-run
       - name: List public installer surface
         run: python -m installer --list
       - name: Validate POSIX bootstrap syntax
@@ -100,7 +100,7 @@ jobs:
       - name: Run native lifecycle regressions
         run: python -m unittest tests.test_installer_portability -v
       - name: Validate native prerequisite discovery
-        run: python -m installer --modules agent-cli --dry-run --portable
+        run: python -m installer --modules agent-cli --dry-run
       - name: Validate POSIX bootstrap syntax
         if: runner.os != 'Windows'
         shell: sh

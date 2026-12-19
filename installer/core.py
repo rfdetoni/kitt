@@ -448,11 +448,16 @@ class EcosystemInstaller:
                 self._run([str(python), "-c", script], quiet=True)
             if "toolbox" in selected and not self.options.portable:
                 script = (
-                    "from kitt.native.bridge import NativeCodeEngine;"
-                    f"s=NativeCodeEngine(r'{self._repo_dir(self.catalog.modules['agent-cli'])}').status;"
-                    "print(s.backend)"
+                    "import sys; from kitt.native.bridge import NativeCodeEngine;"
+                    "s=NativeCodeEngine(sys.argv[1]).status;"
+                    "print(s.backend if s.available else 'unavailable')"
                 )
-                backend = self._capture([str(python), "-c", script])
+                backend = self._capture([
+                    str(python), "-c", script,
+                    str(self._repo_dir(self.catalog.modules["agent-cli"])),
+                ])
+                if backend.strip() != "rust":
+                    raise InstallerError("Required KITT Toolbox native engine is unavailable")
                 print(f"    Agent code engine: {backend}")
 
         if "reverse-proxy" in selected:

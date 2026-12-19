@@ -23,7 +23,6 @@ def main() -> int:
         "--modules",
         "agent-cli",
         "--minimal",
-        "--portable",
         "--yes",
         "--root",
         str(root),
@@ -37,7 +36,7 @@ def main() -> int:
 
     state = json.loads((root / "installed-state.json").read_text(encoding="utf-8"))
     assert state["source_ref"] == "main", state
-    assert set(state["resolved_modules"]) == {"protocol", "memory", "agent-cli"}, state
+    assert set(state["resolved_modules"]) == {"protocol", "memory", "toolbox", "agent-cli"}, state
     assert state["repositories"], state
     assert all(len(sha) == 40 for sha in state["repositories"].values()), state
 
@@ -52,7 +51,7 @@ def main() -> int:
     assert launcher.exists(), launcher
     subprocess.run([str(python), "-m", "kitt.interface.cli.main", "--help"], check=True)
 
-    print(f"portable installer smoke: ok ({sys.platform})")
+    print(f"native installer smoke: ok ({sys.platform})")
     return 0
 
 

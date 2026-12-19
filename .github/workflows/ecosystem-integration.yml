@@ -141,7 +141,6 @@ jobs:
             --modules agent-cli \
             --minimal \
             --channel release \
-            --portable \
             --yes \
             --root "$RUNNER_TEMP/kitt-release-runtime" \
             --bin-dir "$RUNNER_TEMP/kitt-release-bin" \
@@ -163,7 +162,7 @@ jobs:
           manifest = json.loads((root / "ecosystem.release.json").read_text(encoding="utf-8"))
           installed = json.loads((runtime / "installed-state.json").read_text(encoding="utf-8"))
 
-          selected = {"protocol", "memory", "agent-cli"}
+          selected = {"protocol", "memory", "toolbox", "agent-cli"}
           assert installed["source_channel"] == "release", installed
           assert installed["source_ref"] == "main", installed
           assert set(installed["resolved_modules"]) == selected, installed["resolved_modules"]
@@ -226,7 +225,7 @@ jobs:
 
   portable-install:
     if: github.event_name != 'pull_request'
-    name: Portable installer (${{ matrix.os }})
+    name: Native installer (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
@@ -240,7 +239,7 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: "3.14"
-      - name: Install minimal portable Agent
+      - name: Install minimal native Agent
         run: python scripts/smoke_portable_install.py
 
   ecosystem:

@@ -155,6 +155,8 @@ class SourceFreeEcosystemInstaller(EcosystemInstaller):
     def install(self, resolution: Resolution) -> None:
         if not resolution.modules:
             raise InstallerError("no modules selected")
+        if self.options.portable and "toolbox" in resolution.ids:
+            raise InstallerError("--portable cannot be used with the required KITT Toolbox")
         self._validate_platforms(resolution.modules)
         initial_report = self._check_prerequisites(resolution.modules)
         self._python = initial_report.python
