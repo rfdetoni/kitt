@@ -1,3 +1,7 @@
+# KITT 0.16.94 — public internet research
+
+Agent CLI 2.4.0, Assistant Runtime 0.4.65 and AI Workers/Evals/Evolution 0.1.102 are synchronized. Desktop agent automatically exposes public read-only HTTPS research for documentation and current facts. [Release details](docs/RELEASE_0.16.94.md).
+
 # KITT 0.16.93 — adaptive decision runtime
 
 Agent CLI 2.3.0, Assistant Runtime 0.4.64, AI Workers/Evals/Evolution 0.1.101 and Android APK 0.1.10 are synchronized. The agent uses deterministic-first decisions, optional configurable advisors and escalation, and progressive graph context with bounded caches. [Release details](docs/RELEASE_0.16.93.md).
