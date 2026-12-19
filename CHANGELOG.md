@@ -1,3 +1,7 @@
+# KITT 0.16.91 — Agent CLI 2.2.0
+
+Updates release pins to Agent CLI 2.2.0, Assistant Runtime 0.4.62 and AI Workers/Evals/Evolution 0.1.99. Android APK 0.1.8 pins the same Agent revision. Automatic signature-first repository context and profile-specific sandbox fixes. [Release details](docs/RELEASE_0.16.91.md).
+
 # KITT 0.16.90 — Agent CLI 2.1.3
 
 Updates release pins to Agent CLI 2.1.3, Assistant Runtime 0.4.61, AI Workers/Evals/Evolution 0.1.98, and Protocol main. Android APK 0.1.7 tracks the same Agent commit. [Release details](docs/RELEASE_0.16.90.md).
