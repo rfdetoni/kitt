@@ -1,3 +1,7 @@
+# KITT 0.16.97 — subagentes de contexto e validação
+
+Agent CLI 2.5.2, Assistant Runtime 0.4.68 e AI Workers/Evals/Evolution 0.1.105 sincronizados. [Notas da versão](docs/RELEASE_0.16.97.md).
+
 # KITT 0.16.96 — mensagens de erro completas no terminal
 
 Agent CLI 2.5.1, Assistant Runtime 0.4.67 e AI Workers/Evals/Evolution 0.1.104 sincronizados. [Notas da versão](docs/RELEASE_0.16.96.md).

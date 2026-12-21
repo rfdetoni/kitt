@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "channel": "release",
-  "ecosystem_version": "0.16.96",
+  "ecosystem_version": "0.16.97",
   "components": {
     "protocol": {
       "repository": "rfdetoni/kitt-protocol",
@@ -17,15 +17,15 @@
     },
     "assistant": {
       "repository": "rfdetoni/kitt-assistant",
-      "sha": "11caab55ab8074cf515a05c79b62402427570166"
+      "sha": "cd39e800250a3b2c2f5d92d780f2481a013b9e54"
     },
     "agent-cli": {
       "repository": "rfdetoni/kitt-agent-cli",
-      "sha": "e99bcaf265e907c3e3668eb321a98851b85d7420"
+      "sha": "96c5ecee06f91f3c8e81f5cb796b878e97e5c7e7"
     },
     "ai-workers": {
       "repository": "rfdetoni/kitt-ai-workers",
-      "sha": "2fd74d96e8393f512b04223839fc2c94e4b26cdf"
+      "sha": "dad8db6418d86436bf9cb858a3695a30241d1b1d"
     },
     "reverse-proxy": {
       "repository": "rfdetoni/kitt-reverse-proxy",
