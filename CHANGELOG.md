@@ -1,3 +1,7 @@
+# KITT 0.16.102 — título da janela do terminal
+
+Agent CLI 2.5.7, Assistant Runtime 0.4.73 e AI Workers/Evals/Evolution 0.1.110 sincronizados. [Notas da versão](docs/RELEASE_0.16.102.md).
+
 # KITT 0.16.101 — aprovações no terminal
 
 Agent CLI 2.5.6, Assistant Runtime 0.4.72 e AI Workers/Evals/Evolution 0.1.109 sincronizados. [Notas da versão](docs/RELEASE_0.16.101.md).
