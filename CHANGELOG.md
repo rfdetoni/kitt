@@ -1,3 +1,7 @@
+# KITT 0.16.101 — aprovações no terminal
+
+Agent CLI 2.5.6, Assistant Runtime 0.4.72 e AI Workers/Evals/Evolution 0.1.109 sincronizados. [Notas da versão](docs/RELEASE_0.16.101.md).
+
 # KITT 0.16.100 — segunda opinião e permissões por arquivo
 
 Agent CLI 2.5.5, Assistant Runtime 0.4.71 e AI Workers/Evals/Evolution 0.1.108 sincronizados. [Notas da versão](docs/RELEASE_0.16.100.md).
