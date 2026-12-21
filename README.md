@@ -1,6 +1,6 @@
 # K.I.T.T. — Ecossistema
 
-Instalador e manifesto de versões do ecossistema K.I.T.T. O manifesto do canal release fixa a versão **0.16.98**. A publicação depende da validação integrada do instalador.
+Instalador e manifesto de versões do ecossistema K.I.T.T. O manifesto do canal release fixa a versão **0.16.99**. A publicação depende da validação integrada do instalador.
 
 ## Ambientes de execução e artefatos (opt-in)
 

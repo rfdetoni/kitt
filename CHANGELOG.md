@@ -1,3 +1,7 @@
+# KITT 0.16.99 — autonomia com modelos pequenos
+
+Agent CLI 2.5.4, Assistant Runtime 0.4.70 e AI Workers/Evals/Evolution 0.1.107 sincronizados. [Notas da versão](docs/RELEASE_0.16.99.md).
+
 # KITT 0.16.98 — execução do Maven no sandbox
 
 Agent CLI 2.5.3, Assistant Runtime 0.4.69 e AI Workers/Evals/Evolution 0.1.106 sincronizados. [Notas da versão](docs/RELEASE_0.16.98.md).
