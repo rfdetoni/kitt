@@ -1,3 +1,7 @@
+# KITT 0.16.103 — execução local com modelos pequenos
+
+Agent CLI 2.6.0, Assistant Runtime 0.4.74 e AI Workers/Evals/Evolution 0.1.111 sincronizados. [Notas da versão](docs/RELEASE_0.16.103.md).
+
 # KITT 0.16.102 — título da janela do terminal
 
 Agent CLI 2.5.7, Assistant Runtime 0.4.73 e AI Workers/Evals/Evolution 0.1.110 sincronizados. [Notas da versão](docs/RELEASE_0.16.102.md).
