@@ -1,3 +1,7 @@
+# KITT 0.16.96 — mensagens de erro completas no terminal
+
+Agent CLI 2.5.1, Assistant Runtime 0.4.67 e AI Workers/Evals/Evolution 0.1.104 sincronizados. [Notas da versão](docs/RELEASE_0.16.96.md).
+
 # KITT 0.16.95 — optional Browserless BAP
 
 Agent CLI 2.5.0, Assistant Runtime 0.4.66 and AI Workers/Evals/Evolution 0.1.103 are synchronized. Optional remote rendering for dynamic public pages; HTTP remains the lightweight default. [Release details](docs/RELEASE_0.16.95.md).
