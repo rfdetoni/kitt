@@ -1,3 +1,7 @@
+# KITT 0.16.106 — integridade de dependências e validação
+
+Agent CLI 2.7.3, Assistant Runtime 0.4.78 e AI Workers/Evals/Evolution 0.1.115 sincronizados. [Notas da versão](docs/RELEASE_0.16.106.md).
+
 # KITT 0.16.105 — redução de custo de execução e manutenção
 
 Agent CLI 2.7.2, Assistant Runtime 0.4.77 e AI Workers/Evals/Evolution 0.1.114 sincronizados. [Notas da versão](docs/RELEASE_0.16.105.md).
