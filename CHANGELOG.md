@@ -1,3 +1,7 @@
+# KITT 0.16.104 — validação e edição precisas para modelos pequenos
+
+Agent CLI 2.7.0: edições por símbolo, seleção de testes pelo grafo e diagnóstico contextual. O canal release continua instalando os componentes pelos SHAs fixos no manifesto. [Notas da versão](docs/RELEASE_0.16.104.md).
+
 # KITT 0.16.103 — execução local com modelos pequenos
 
 Agent CLI 2.6.0, Assistant Runtime 0.4.74 e AI Workers/Evals/Evolution 0.1.111 sincronizados. [Notas da versão](docs/RELEASE_0.16.103.md).
