@@ -1,3 +1,7 @@
+# KITT 0.16.110 — autoevolução persistente do harness
+
+Agent CLI 2.8.0, Assistant Runtime 0.4.82 e AI Workers/Evals/Evolution 0.1.119 sincronizados. [Notas da versão](docs/RELEASE_0.16.110.md).
+
 # KITT 0.16.109 — correção de bloqueio na aprovação local
 
 Agent CLI 2.7.6, Assistant Runtime 0.4.81 e AI Workers/Evals/Evolution 0.1.118 sincronizados. [Notas da versão](docs/RELEASE_0.16.109.md).
