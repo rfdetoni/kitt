@@ -1,3 +1,7 @@
+# KITT 0.16.105 — redução de custo de execução e manutenção
+
+Agent CLI 2.7.2, Assistant Runtime 0.4.77 e AI Workers/Evals/Evolution 0.1.114 sincronizados. [Notas da versão](docs/RELEASE_0.16.105.md).
+
 # KITT 0.16.104 — validação e edição precisas para modelos pequenos
 
 Agent CLI 2.7.0: edições por símbolo, seleção de testes pelo grafo e diagnóstico contextual. O canal release continua instalando os componentes pelos SHAs fixos no manifesto. [Notas da versão](docs/RELEASE_0.16.104.md).
