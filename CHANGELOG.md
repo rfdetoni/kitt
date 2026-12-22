@@ -1,3 +1,7 @@
+# KITT 0.16.108 — retomada dos itens e recuperação de validação
+
+Agent CLI 2.7.5, Assistant Runtime 0.4.80 e AI Workers/Evals/Evolution 0.1.117 sincronizados. [Notas da versão](docs/RELEASE_0.16.108.md).
+
 # KITT 0.16.107 — correção do popup de aprovação
 
 Agent CLI 2.7.4, Assistant Runtime 0.4.79 e AI Workers/Evals/Evolution 0.1.116 sincronizados. [Notas da versão](docs/RELEASE_0.16.107.md).
