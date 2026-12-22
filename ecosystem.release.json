@@ -17,15 +17,15 @@
     },
     "assistant": {
       "repository": "rfdetoni/kitt-assistant",
-      "sha": "b0cbf3d69842b1ff445e00d26f82223a8bb2ea77"
+      "sha": "6ff837081300632aea666978364a4e374c04c1cd"
     },
     "agent-cli": {
       "repository": "rfdetoni/kitt-agent-cli",
-      "sha": "1923c019eb7b056a867dcb29c167e26f0bc30b6c"
+      "sha": "a41e063e50336759eaf7fb7e63ce3da6d98b495c"
     },
     "ai-workers": {
       "repository": "rfdetoni/kitt-ai-workers",
-      "sha": "10108961c76963e4bf9304d8221b6e1ba5cfdbe4"
+      "sha": "64bb1d6d29db9dc2596c5bdb4662adc1054422a9"
     },
     "reverse-proxy": {
       "repository": "rfdetoni/kitt-reverse-proxy",
