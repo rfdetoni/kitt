@@ -1,3 +1,7 @@
+# KITT 0.16.117 — reparo seletivo e evolução orientada a evidências
+
+Agent CLI 2.9.6, Assistant Runtime 0.4.89 e AI Workers/Evals/Evolution 0.1.126 sincronizados. [Notas da versão](docs/RELEASE_0.16.117.md).
+
 # KITT 0.16.116 — rede autônoma com isolamento de arquivos
 
 Agent CLI 2.9.5, Assistant Runtime 0.4.88 e AI Workers/Evals/Evolution 0.1.125 sincronizados. [Notas da versão](docs/RELEASE_0.16.116.md).
