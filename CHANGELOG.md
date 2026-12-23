@@ -1,3 +1,7 @@
+# KITT 0.16.112 — shell persistente e benchmark confiável
+
+Agent CLI 2.9.1, Assistant Runtime 0.4.84 e AI Workers/Evals/Evolution 0.1.121 sincronizados. [Notas da versão](docs/RELEASE_0.16.112.md).
+
 # KITT 0.16.111 — benchmark nativo, evolução e recuperação Go
 
 Agent CLI 2.9.0, Assistant Runtime 0.4.83 e AI Workers/Evals/Evolution 0.1.120 sincronizados. [Notas da versão](docs/RELEASE_0.16.111.md).
