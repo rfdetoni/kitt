@@ -1,0 +1,10 @@
+# KITT 0.16.115
+
+- Agent CLI 2.9.4, Assistant Runtime 0.4.87, AI Workers/Evals/Evolution 0.1.124: pins e locks sincronizados.
+- Preserve o status de falhas anteriores em pipelines, inclusive no shell persistente. Distingue SIGPIPE de leituras interrompidas; validações compostas não recebem comprovação de sucesso apenas pelo status do shell.
+- Recupera geradores npm literais e versionados sem manifesto, com preparação de pacotes exclusivamente sob autorização de rede pontual, lifecycle desativado, registro público e transportes restritos. Executa o gerador sem rede; scaffold não é validação do projeto. Instalação posterior sem lockfile exige provisionamento separado.
+- Leitura externa de arquivos regulares explícitos por operações limitadas de ls/cat/head, sem subprocesso, sem autorização de escrita e com proteções existentes. Buscas indiscriminadas na raiz/home são recusadas com orientação a caminhos específicos.
+- Rejeita frames SSE corrompidos antes de liberar ações e informa alias ativo em erros de modelo.
+- [Inference 0.2.6](https://github.com/rfdetoni/kitt-inference/commit/9b7963da64e656f8e11cb9c82530a88309451aee) expõe diagnóstico opcional da ponte LAN via KITT_INFERENCE_LAN_DIAGNOSTICS=1. Não altera timeouts ou segurança, nem presume causa de interrupções físicas do Loyal.
+- Validação local: Agent 2229 testes + 151 subtestes aprovados, 14 skips. Inference 623 testes de lib/CLI, 77 testes da API e 5 da ponte, 12 ignorados e checks portáteis sem warnings. Workers/Evals/Evolution 38 testes aprovados. Assistant 69 aprovados, 15 falhas reproduzidas na versão anterior neste ambiente (restrições de sockets e subtestes de goal); não foram reduzidos gates.
+- Download real do Angular CLI 21.2.34: 287 pacotes em 16 s; reinstalação offline do cache em 5,6 s. O replay autorizado do scaffold foi exercitado com receipts simulados; o sandbox físico não estava disponível no ambiente de teste. Benchmarks físicos e diagnóstico da interrupção do Loyal ainda exigem o servidor do usuário.
