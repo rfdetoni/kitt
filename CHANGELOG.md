@@ -1,3 +1,7 @@
+# KITT 0.16.111 — benchmark nativo, evolução e recuperação Go
+
+Agent CLI 2.9.0, Assistant Runtime 0.4.83 e AI Workers/Evals/Evolution 0.1.120 sincronizados. [Notas da versão](docs/RELEASE_0.16.111.md).
+
 # KITT 0.16.110 — autoevolução persistente do harness
 
 Agent CLI 2.8.0, Assistant Runtime 0.4.82 e AI Workers/Evals/Evolution 0.1.119 sincronizados. [Notas da versão](docs/RELEASE_0.16.110.md).
