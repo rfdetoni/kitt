@@ -1,3 +1,7 @@
+# KITT 0.16.119 — contexto real e compactação de resultados
+
+Agent CLI 2.9.9, Assistant Runtime 0.4.91 e AI Workers/Evals/Evolution 0.1.128 sincronizados. [Notas da versão](docs/RELEASE_0.16.119.md).
+
 # KITT 0.16.118 — elimina a repetição de planejamento
 
 Agent CLI 2.9.7, Assistant Runtime 0.4.90 e AI Workers/Evals/Evolution 0.1.127 sincronizados. [Notas da versão](docs/RELEASE_0.16.118.md).
