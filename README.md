@@ -1,6 +1,6 @@
 # K.I.T.T. — Ecossistema
 
-Instalador e manifesto de versões do ecossistema K.I.T.T. O manifesto do canal release fixa a versão **0.16.115**. A publicação depende da validação integrada do instalador.
+Instalador e manifesto de versões do ecossistema K.I.T.T. O manifesto do canal release fixa a versão **0.16.116**. A publicação depende da validação integrada do instalador.
 
 ## Ambientes de execução e artefatos (opt-in)
 
@@ -188,11 +188,13 @@ escopo de rede. Os workers não recebem o socket nem o estado de controle do
 KITT. O broker é uma peça privilegiada: só execute este perfil em hosts
 confiáveis.
 
-Por padrão, `KITT_BROKER_ALLOW_NETWORK=false`. Para autorizar downloads de
-dependências sem novas perguntas, defina também
-`KITT_AUTOPILOT_DELEGATE_NETWORK=true` para o Agent. O broker mantém a segunda
-barreira de rede independente; sem ambas as condições, não há egress. O perfil
-sem Docker saudável falha fechado e nunca recorre ao shell irrestrito do host.
+O perfil Agent autônomo tem rede por padrão para instalar e atualizar
+dependências no workspace. O Compose habilita os dois controles independentes
+(`KITT_BROKER_ALLOW_NETWORK` e `KITT_AUTOPILOT_DELEGATE_NETWORK`).
+Defina ambos como `false` para execução offline. O broker permanece sem
+rede própria; apenas os workers autorizados usam bridge. O perfil sem Docker
+saudável falha fechado e nunca recorre ao shell irrestrito do host. Use
+workspaces confiáveis: código com rede pode se comunicar com serviços externos.
 
 ## Tarefas isoladas por worktree
 

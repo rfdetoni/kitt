@@ -21,8 +21,8 @@ def test_broker_overrides_agent_dockerfile_entrypoint():
     assert 'command: ["serve"]' in broker
 
 
-def test_agent_requires_explicit_network_predelegation():
+def test_agent_enables_autonomous_network_with_independent_opt_out():
     compose = (Path(__file__).resolve().parents[1] / "compose.yaml").read_text()
-    assert 'KITT_AUTOPILOT_DELEGATE_NETWORK:' in compose
-    assert 'KITT_BROKER_ALLOW_NETWORK:' in compose
+    assert 'KITT_AUTOPILOT_DELEGATE_NETWORK: "${KITT_AUTOPILOT_DELEGATE_NETWORK:-true}"' in compose
+    assert 'KITT_BROKER_ALLOW_NETWORK: "${KITT_BROKER_ALLOW_NETWORK:-true}"' in compose
     assert 'KITT_AUTOPILOT_VALIDATION:' in compose

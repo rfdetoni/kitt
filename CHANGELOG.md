@@ -1,3 +1,7 @@
+# KITT 0.16.116 — rede autônoma com isolamento de arquivos
+
+Agent CLI 2.9.5, Assistant Runtime 0.4.88 e AI Workers/Evals/Evolution 0.1.125 sincronizados. [Notas da versão](docs/RELEASE_0.16.116.md).
+
 # KITT 0.16.115 — recuperação universal de ambiente e leitura segura
 
 Agent CLI 2.9.4, Assistant Runtime 0.4.87 e AI Workers/Evals/Evolution 0.1.124 sincronizados. [Notas da versão](docs/RELEASE_0.16.115.md).
