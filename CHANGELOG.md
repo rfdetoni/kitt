@@ -1,3 +1,7 @@
+# KITT 0.16.114 — validação portátil da estabilidade de modelos pequenos
+
+Agent CLI 2.9.3, Assistant Runtime 0.4.86 e AI Workers/Evals/Evolution 0.1.123 sincronizados. [Notas da versão](docs/RELEASE_0.16.114.md).
+
 # KITT 0.16.113 — estabilidade de modelos pequenos e reparo delimitado
 
 Agent CLI 2.9.2, Assistant Runtime 0.4.85 e AI Workers/Evals/Evolution 0.1.122 sincronizados. [Notas da versão](docs/RELEASE_0.16.113.md).
