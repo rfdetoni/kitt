@@ -1,3 +1,7 @@
+# KITT 0.16.122 — foco na criação de projetos com modelos pequenos
+
+Agent CLI 2.9.12, Assistant Runtime 0.4.94 e AI Workers/Evals/Evolution 0.1.131 sincronizados. [Notas da versão](docs/RELEASE_0.16.122.md).
+
 # KITT 0.16.121 — consultas a pacotes sem repetição e versões verificadas
 
 Agent CLI 2.9.11, Assistant Runtime 0.4.93 e AI Workers/Evals/Evolution 0.1.130 sincronizados. [Notas da versão](docs/RELEASE_0.16.121.md).
